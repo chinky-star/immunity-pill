@@ -1,0 +1,273 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AEGIS - Immunity Redefined</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com/css2">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Roboto:wght@300;400;500&amp;display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        body: ['Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        zinc: {
+                            100: '#f4f4f5',
+                            850: '#202023',
+                            900: '#18181b',
+                        },
+                        fuchsia: {
+                            50: '#fdf4ff',
+                            100: '#fae8ff',
+                            300: '#f0abfc',
+                            400: '#e879f9',
+                            500: '#d946ef',
+                            600: '#c026d3',
+                            900: '#701a75',
+                        }
+                    },
+                    letterSpacing: {
+                        tighter: '-0.04em',
+                        tight: '-0.02em',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Animation for Letter-by-Letter Reveal */
+        @keyframes slideUpFade {
+            0% { transform: translateY(20px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        .char-reveal {
+            display: inline-block;
+            opacity: 0;
+            animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-direction: alternate;
+        }
+
+        /* Stagger delays */
+        .char-reveal:nth-child(1) { animation-delay: 0.05s; }
+        .char-reveal:nth-child(2) { animation-delay: 0.1s; }
+        .char-reveal:nth-child(3) { animation-delay: 0.15s; }
+        .char-reveal:nth-child(4) { animation-delay: 0.2s; }
+        .char-reveal:nth-child(5) { animation-delay: 0.25s; }
+        .char-reveal:nth-child(6) { animation-delay: 0.3s; }
+        .char-reveal:nth-child(7) { animation-delay: 0.35s; }
+        .char-reveal:nth-child(8) { animation-delay: 0.4s; }
+        .char-reveal:nth-child(9) { animation-delay: 0.45s; }
+        .char-reveal:nth-child(10) { animation-delay: 0.5s; }
+        .char-reveal:nth-child(11) { animation-delay: 0.55s; }
+        .char-reveal:nth-child(12) { animation-delay: 0.6s; }
+        
+        /* Floating Animation */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        
+        .pill-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Hide scrollbar */
+        body::-webkit-scrollbar { display: none; }
+        
+        /* Custom Slider Thumb with Fuchsia Accent */
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #d946ef; /* Fuchsia 500 */
+            border: 2px solid #18181b;
+            margin-top: -6px;
+            cursor: pointer;
+            box-shadow: 0 0 0 2px rgba(217, 70, 239, 0.2);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            background: #3f3f46;
+            border-radius: 2px;
+        }
+        input[type=range]:focus::-webkit-slider-thumb {
+            box-shadow: 0 0 0 4px rgba(217, 70, 239, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-zinc-100 text-zinc-900 font-sans antialiased h-screen w-full overflow-hidden flex flex-col md:flex-row p-4 md:p-8 gap-4 md:gap-6 box-border selection:bg-fuchsia-100 selection:text-fuchsia-900">
+
+    <!-- Grid Container -->
+    <main class="w-full h-full grid grid-cols-1 md:grid-cols-2 grid-rows-2 gap-4 md:gap-6 max-w-[1920px] mx-auto">
+        
+        <!-- Cell 1: Hero / Typography -->
+        <section class="bg-white border border-stone-200 shadow-sm rounded-none md:rounded-lg p-8 md:p-12 flex flex-col justify-between relative overflow-hidden group hover:border-fuchsia-200 transition-colors duration-500">
+            <header class="">
+                <div class="flex items-center gap-2 mb-8">
+                    <div class="p-1.5 bg-fuchsia-50 rounded-md">
+                        <iconify-icon icon="solar:shield-star-linear" class="text-xl text-fuchsia-500" style="stroke-width: 1.5;"></iconify-icon>
+                    </div>
+                    <span class="text-xs font-semibold tracking-widest uppercase text-zinc-500">Aegis Labs</span>
+                </div>
+                <h1 class="leading-[0.9] md:text-7xl text-6xl font-semibold text-zinc-900 tracking-tighter bg-gray-100 mb-6 shadow-sm">
+    <span class="char-reveal">T</span><span class="char-reveal">h</span><span class="char-reveal">e</span> <br class="">
+    <span class="char-reveal">S</span><span class="char-reveal">h</span><span class="char-reveal">i</span><span class="char-reveal">e</span><span class="char-reveal">l</span><span class="char-reveal">d</span>.
+</h1>
+                <h2 class="text-2xl md:text-3xl font-normal text-zinc-500 tracking-tight font-body">
+                    Complete immunity <br class="hidden md:block">in a single dose.
+                </h2>
+            </header>
+            
+            <div class="flex items-center gap-4 mt-8 md:mt-0">
+                <div class="h-[1px] bg-gradient-to-r from-fuchsia-500 to-transparent w-12"></div>
+                <p class="text-sm text-zinc-400 font-body">Next Gen Antihistamine</p>
+            </div>
+
+            <div class="absolute top-0 right-0 p-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                <iconify-icon icon="solar:arrow-right-up-linear" class="text-2xl text-fuchsia-500"></iconify-icon>
+            </div>
+        </section>
+
+        <!-- Cell 2: Visual Representation (The Pill) -->
+        <section class="bg-zinc-50 border border-stone-200 shadow-sm rounded-none md:rounded-lg p-8 md:p-12 flex items-center justify-center relative overflow-hidden">
+            <!-- Background Patterns -->
+            <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(#d946ef 1px, transparent 1px); background-size: 24px 24px;"></div>
+            
+            <!-- The Pill Visualization -->
+            <div class="relative pill-float z-10 group cursor-pointer">
+                <!-- Pill Shape -->
+                <div class="w-24 h-56 md:w-32 md:h-72 rounded-full border border-stone-200 bg-gradient-to-br from-white via-fuchsia-50/30 to-zinc-100 shadow-2xl flex flex-col items-center justify-center relative overflow-hidden transform transition-transform duration-500 group-hover:scale-105">
+                    
+                    <!-- Internal "Tech" lines -->
+                    <div class="absolute inset-x-0 top-1/2 h-[1px] bg-fuchsia-100/50"></div>
+                    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[1px] h-1/2 bg-fuchsia-100/50"></div>
+                    
+                    <!-- Cap detail -->
+                    <div class="absolute top-0 w-full h-1/2 bg-white/60 backdrop-blur-sm rounded-t-full"></div>
+                    
+                    <span class="z-20 text-[10px] tracking-widest text-fuchsia-300 font-mono rotate-90 absolute bottom-8">AEGIS-01</span>
+                </div>
+                
+                <!-- Glow Effect -->
+                <div class="absolute -inset-8 bg-fuchsia-500/20 blur-3xl rounded-full -z-10 group-hover:bg-fuchsia-500/30 transition-colors duration-500"></div>
+                
+                <!-- Interactive label on hover -->
+                <div class="absolute top-1/2 -right-36 transform -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-4 group-hover:translate-x-0">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-[1px] bg-fuchsia-400"></div>
+                        <span class="text-xs font-mono text-fuchsia-500 font-medium">Dual-Layer Release</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cell 3: Technical Specs & Data -->
+        <section class="bg-white border border-stone-200 shadow-sm rounded-none md:rounded-lg p-8 md:p-12 flex flex-col justify-between">
+            <div class="flex justify-between items-start">
+                <h3 class="text-lg font-semibold tracking-tight text-zinc-900">Composition</h3>
+                <iconify-icon icon="solar:test-tube-linear" class="text-2xl text-zinc-300"></iconify-icon>
+            </div>
+            
+            <div class="space-y-6 mt-8">
+                <!-- Data Point 1 -->
+                <div class="group">
+                    <div class="flex justify-between items-end mb-2">
+                        <span class="text-sm font-medium text-zinc-600 font-body">Histamine Block</span>
+                        <span class="text-xs font-mono text-fuchsia-500">99.9%</span>
+                    </div>
+                    <div class="w-full bg-stone-100 h-1 rounded-full overflow-hidden">
+                        <div class="bg-fuchsia-500 h-full w-[99%] rounded-full shadow-[0_0_10px_rgba(217,70,239,0.5)]"></div>
+                    </div>
+                </div>
+
+                <!-- Data Point 2 -->
+                <div class="group">
+                    <div class="flex justify-between items-end mb-2">
+                        <span class="text-sm font-medium text-zinc-600 font-body">Bio-Availability</span>
+                        <span class="text-xs font-mono text-fuchsia-500">Rapid</span>
+                    </div>
+                    <div class="w-full bg-stone-100 h-1 rounded-full overflow-hidden">
+                        <div class="bg-fuchsia-500 h-full w-[85%] rounded-full shadow-[0_0_10px_rgba(217,70,239,0.5)]"></div>
+                    </div>
+                </div>
+
+                <!-- Feature List -->
+                <div class="grid grid-cols-2 gap-4 mt-6 pt-6 border-t border-stone-100">
+                    <div class="flex items-center gap-2 text-zinc-500">
+                        <iconify-icon icon="solar:check-circle-bold" class="text-fuchsia-500 text-sm"></iconify-icon>
+                        <span class="text-xs font-body">Non-Drowsy</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-zinc-500">
+                        <iconify-icon icon="solar:check-circle-bold" class="text-fuchsia-500 text-sm"></iconify-icon>
+                        <span class="text-xs font-body">24h Protection</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-zinc-500">
+                        <iconify-icon icon="solar:check-circle-bold" class="text-fuchsia-500 text-sm"></iconify-icon>
+                        <span class="text-xs font-body">T-Cell Support</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-zinc-500">
+                        <iconify-icon icon="solar:check-circle-bold" class="text-fuchsia-500 text-sm"></iconify-icon>
+                        <span class="text-xs font-body">Vegan Shell</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cell 4: Control / Action -->
+        <section class="bg-zinc-900 border border-zinc-900 shadow-sm rounded-none md:rounded-lg p-8 md:p-12 flex flex-col justify-between text-white relative">
+            <div class="absolute top-0 right-0 p-6">
+                 <iconify-icon icon="solar:cart-large-2-linear" class="text-2xl text-zinc-700"></iconify-icon>
+            </div>
+
+            <div>
+                <span class="inline-block py-1 px-2.5 rounded border border-fuchsia-500/30 bg-fuchsia-500/10 text-[10px] font-mono tracking-wide uppercase text-fuchsia-400 mb-4 shadow-[0_0_15px_rgba(217,70,239,0.1)]">
+                    Early Access
+                </span>
+                <h3 class="text-4xl font-semibold tracking-tight mb-2">Subscribe.</h3>
+                <p class="text-zinc-400 text-sm font-body max-w-xs">
+                    Receive your monthly supply of Aegis. Cancel anytime.
+                </p>
+            </div>
+
+            <div class="mt-8 space-y-6">
+                <!-- Custom Slider for Quantity -->
+                <div>
+                    <div class="flex justify-between text-xs text-zinc-400 mb-3 font-mono uppercase">
+                        <span>Quantity</span>
+                        <span class="text-fuchsia-400">30 Caps</span>
+                    </div>
+                    <input type="range" min="1" max="100" value="30" class="w-full bg-zinc-700 rounded-lg appearance-none cursor-pointer">
+                </div>
+
+                <!-- Price & Button -->
+                <div class="flex items-center justify-between pt-4 border-t border-zinc-800">
+                    <div>
+                        <span class="text-2xl font-semibold tracking-tight">$49</span>
+                        <span class="text-zinc-500 text-xs">/mo</span>
+                    </div>
+                    <button class="bg-fuchsia-600 text-white px-6 py-3 rounded text-sm font-medium hover:bg-fuchsia-500 transition-all duration-300 flex items-center gap-2 group shadow-lg shadow-fuchsia-900/50">
+                        Get Started
+                        <iconify-icon icon="solar:arrow-right-linear" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+</body></html>
